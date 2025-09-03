@@ -51,9 +51,10 @@ class HeightPlaceholder extends WidgetPlaceholder {
   ) {
     final existing = (child is SizedBox ? child.height : null) ?? 0.0;
     final value = height.getValue(inheritanceResolvers.resolve(context));
-    if (value != null && value > existing) {
-      return SizedBox(height: value);
-    }
+    // Adam: Remove hard-coded bottom margin since its handled through CSS
+    // if (value != null && value > existing) {
+    //   return SizedBox(height: value);
+    // }
     return child;
   }
 }
