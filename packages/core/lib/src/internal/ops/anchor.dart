@@ -217,7 +217,7 @@ class AnchorRegistry {
 
     await position.ensureVisible(
       renderObject,
-      alignment: alignment,
+      alignment: 0.2,
       duration: duration,
       curve: curve,
     );
