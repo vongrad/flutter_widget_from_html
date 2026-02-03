@@ -70,13 +70,12 @@ typedef CustomWidgetBuilder = Widget? Function(dom.Element element);
 ///
 /// The future is resolved after scrolling is completed.
 /// It will be `true` if scrolling succeed or `false` otherwise.
-typedef EnsureVisible = Future<bool> Function(
-  String id, {
-  Curve curve,
-  Duration duration,
-  Curve jumpCurve,
-  Duration jumpDuration,
-});
+typedef EnsureVisible = Future<bool> Function(String id,
+    {Curve curve,
+    Duration duration,
+    Curve jumpCurve,
+    Duration jumpDuration,
+    double alignment});
 
 /// A builder function that is called if an error occurs
 /// during a complicated element rendering.

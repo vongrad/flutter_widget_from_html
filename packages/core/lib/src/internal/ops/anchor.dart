@@ -85,19 +85,19 @@ class AnchorRegistry {
     Duration duration = const Duration(milliseconds: 100),
     Curve jumpCurve = Curves.linear,
     Duration jumpDuration = Duration.zero,
+    double alignment = 0.0,
   }) {
     _logger.info('Trying to make #$id visible...');
     final completer = Completer<bool>();
-    _ensureVisible(
-      id,
-      completer: completer,
-      curve: curve,
-      duration: duration,
-      jumpCurve: jumpCurve,
-      jumpDuration: jumpDuration,
-      prevMax: null,
-      prevMin: null,
-    );
+    _ensureVisible(id,
+        completer: completer,
+        curve: curve,
+        duration: duration,
+        jumpCurve: jumpCurve,
+        jumpDuration: jumpDuration,
+        prevMax: null,
+        prevMin: null,
+        alignment: alignment);
     return completer.future;
   }
 
@@ -110,6 +110,7 @@ class AnchorRegistry {
     required Duration jumpDuration,
     required int? prevMax,
     required int? prevMin,
+    double alignment = 0.0,
   }) async {
     final anchor = _anchorById[id];
     if (anchor == null) {
@@ -121,11 +122,8 @@ class AnchorRegistry {
     if (anchorContext != null) {
       _logger.info(() => 'Scrolling to $anchor...');
       return completer.complete(
-        _ensureVisibleContext(
-          anchorContext,
-          curve: curve,
-          duration: duration,
-        ),
+        _ensureVisibleContext(anchorContext,
+            curve: curve, duration: duration, alignment: alignment),
       );
     }
 
@@ -289,10 +287,34 @@ mixin AnchorWidgetFactory on WidgetFactoryResetter {
   void prepareAnchorIndexByAnchor(List<Widget> widgets) =>
       _registry.prepareIndexByAnchor(widgets);
 
-  Future<bool> onTapAnchorWrapper(String id) =>
-      onTapAnchor(id, _registry.ensureVisible);
+  Future<bool> onTapAnchorWrapper(String id,
+          {Curve curve = Curves.easeIn,
+          Duration duration = const Duration(milliseconds: 100),
+          Curve jumpCurve = Curves.linear,
+          Duration jumpDuration = Duration.zero,
+          double alignment = 0.0}) =>
+      onTapAnchor(id, _registry.ensureVisible,
+          curve: curve,
+          duration: duration,
+          jumpCurve: jumpCurve,
+          jumpDuration: jumpDuration,
+          alignment: alignment);
 
-  Future<bool> onTapAnchor(String id, EnsureVisible scrollTo) => scrollTo(id);
+  Future<bool> onTapAnchor(
+    String id,
+    EnsureVisible scrollTo, {
+    Curve curve = Curves.easeIn,
+    Duration duration = const Duration(milliseconds: 100),
+    Curve jumpCurve = Curves.linear,
+    Duration jumpDuration = Duration.zero,
+    double alignment = 0.0,
+  }) =>
+      scrollTo(id,
+          curve: curve,
+          duration: duration,
+          jumpCurve: jumpCurve,
+          jumpDuration: jumpDuration,
+          alignment: alignment);
 
   @override
   void reset(State state) {
